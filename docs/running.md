@@ -293,5 +293,5 @@ Each shard directory holds:
 | A long turn outlives the request timeout | It is an infrastructure failure and is rerun; watch how often it happens |
 | vLLM's default batch size and hybrid models | With `--max-num-seqs 1024`, Qwen3.8-27B failed to start on an 80 GB card (one Mamba state block per sequence); `run_shard.sh` serves with 32, or `PARALLEL` if larger |
 | A slow GPU host | Under `native`, a host that decodes much slower than others turns episodes into timeouts. Compare generated tokens per second across the hosts in the manifests, and rerun a run whose shards landed on a slow host in full on healthy ones (we did this for Gemma-4-26B-A4B under `native`) |
-| Reruns are not identical | vLLM batches the parallel episodes, so the same seed diverges within the first turns; on 20 puzzles run twice, 7 changed between solved and unsolved. Report intervals and paired tests |
+| Reruns are not identical | vLLM batches the parallel episodes, so the same seed diverges within the first turns. Report intervals and paired tests |
 | Weights fill the disk | The Hugging Face cache shares blobs across repositories: deleting a model's `models--*` folder alone frees nothing. Run models in turn and delete each model's cache when its runs are done |
